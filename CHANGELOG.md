@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.1.2 - 2026-12-09
+
+### Changed
+- fprintd (fingerprint reader) hidden by default. Show it with `include_services`.
+
 ## v4.1.1 - 2026-12-09
 
 ### Changed

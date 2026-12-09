@@ -1,10 +1,10 @@
 #!/bin/sh
-# zn-motd v4.1.1 - https://github.com/zharfanug/zn-motd
+# zn-motd v4.1.2 - https://github.com/zharfanug/zn-motd
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 TOOL_NAME=zn-motd
 TOOL_REPO=zharfanug/zn-motd
-TOOL_VERSION=4.1.1
+TOOL_VERSION=4.1.2
 
 # Logging and colors.
 
