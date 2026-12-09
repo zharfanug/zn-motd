@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.1.0 - 2026-12-09
+
+### Added
+- `motd` runs zn-motd again, alongside `zn-motd`: `/usr/local/bin/motd` for a system-wide install, `~/.local/zn-motd/bin/motd` for the current user. Install and update replace anything else at `/usr/local/bin/motd`.
+
 ## v4.0.0 - 2026-12-05
 
 Rewrite, sharing install and update with the other zn tools. Installing it

@@ -1,6 +1,6 @@
 # zn-motd
 
-A message of the day for Linux servers: system info, resource usage, services, who is logged in, and whether a reboot is pending. It shows at every interactive login, or whenever you run `zn-motd`.
+A message of the day for Linux servers: system info, resource usage, services, who is logged in, and whether a reboot is pending. It shows at every interactive login, or whenever you run `zn-motd` (or `motd`).
 
 ![preview](assets/preview.png)
 
@@ -28,7 +28,7 @@ Active Logins:
 
 ## Install
 
-System-wide: installs to `/opt/zn-motd` (available to all users as `zn-motd`) and shows at every user's interactive login:
+System-wide: installs to `/opt/zn-motd` (available to all users as `zn-motd` and `motd`) and shows at every user's interactive login:
 
 ```sh
 curl -fsSL https://github.com/zharfanug/zn-motd/releases/latest/download/install.sh | sudo sh
@@ -44,7 +44,9 @@ No curl? Use `wget -qO- <url> | sh` instead.
 
 The installer uses the bash build when bash is available and the POSIX `sh` build otherwise, and verifies the download against its published SHA-256 checksum.
 
-Installing over zn-motd v3 or older replaces it. It removes `/etc/profile.d/.zn-motd.sh` and the old `motd` command; the command is now `zn-motd`.
+Installing over zn-motd v3 or older replaces it: it removes `/etc/profile.d/.zn-motd.sh`, and `motd` now runs the new version.
+
+`motd` is a link to `zn-motd`: `/usr/local/bin/motd` for a system-wide install, `~/.local/zn-motd/bin/motd` for the current user. Install and update replace anything else named `/usr/local/bin/motd`.
 
 ## Usage
 
@@ -113,9 +115,9 @@ zn-motd -U        # current-user install
 ## Uninstall
 
 ```sh
-sudo rm -rf /opt/zn-motd /usr/local/bin/zn-motd /etc/profile.d/zn-motd.sh   # system-wide
-rm -rf ~/.local/zn-motd                                                     # current user
-rm -rf ~/.cache/zn-motd                                                     # cached lookups, per user
+sudo rm -rf /opt/zn-motd /usr/local/bin/zn-motd /usr/local/bin/motd /etc/profile.d/zn-motd.sh   # system-wide
+rm -rf ~/.local/zn-motd                                                                          # current user
+rm -rf ~/.cache/zn-motd                                                                          # cached lookups, per user
 ```
 
 ## License

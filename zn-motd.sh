@@ -1,10 +1,10 @@
 #!/bin/sh
-# zn-motd v4.0.0 - https://github.com/zharfanug/zn-motd
+# zn-motd v4.1.0 - https://github.com/zharfanug/zn-motd
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 TOOL_NAME=zn-motd
 TOOL_REPO=zharfanug/zn-motd
-TOOL_VERSION=4.0.0
+TOOL_VERSION=4.1.0
 
 # Logging and colors.
 
@@ -1140,6 +1140,13 @@ setup() {
     { chmod 755 "$_prefix/conf" && chmod 644 "$_cf"; } || die "Could not set permissions on $_cf"
   fi
 
+  # `motd` runs zn-motd too: for everyone, or in the user's own bin folder.
+  if is_root; then
+    link_motd /usr/local/bin/motd
+  else
+    link_motd "$_prefix/bin/motd"
+  fi
+
   if ! is_root; then
     log_warn "Not installed as root, so zn-motd won't show at login. To show it at your own logins, run:"
     # shellcheck disable=SC2016
@@ -1167,15 +1174,34 @@ SHIM
   fi
 
   # The previous zn-motd (v3 and older) installed itself as
-  # /etc/profile.d/.zn-motd.sh with a `motd` link to it.
+  # /etc/profile.d/.zn-motd.sh, with a `motd` link to it (now replaced by
+  # link_motd above).
   if [ -e /etc/profile.d/.zn-motd.sh ]; then
     rm -f /etc/profile.d/.zn-motd.sh && log "Removed the previous version: /etc/profile.d/.zn-motd.sh"
   fi
-  for _old in /usr/local/bin/motd /usr/bin/motd; do
-    if [ -L "$_old" ] && [ "$(readlink "$_old")" = /etc/profile.d/.zn-motd.sh ]; then
-      rm -f "$_old" && log "Removed the previous version's command $_old (now: $TOOL_NAME)"
-    fi
-  done
+  if [ -L /usr/bin/motd ] && [ "$(readlink /usr/bin/motd)" = /etc/profile.d/.zn-motd.sh ]; then
+    rm -f /usr/bin/motd && log "Removed the previous version's command /usr/bin/motd"
+  fi
+}
+
+# link_motd PATH: make PATH a `motd` command for zn-motd. Whatever is at
+# PATH is replaced (user's choice: `motd` always means zn-motd).
+link_motd() {
+  if [ -L "$1" ] && [ "$(readlink "$1")" = "$_self" ]; then
+    return 0
+  fi
+  if [ -d "$1" ] && [ ! -L "$1" ]; then
+    log_warn "$1 is a directory, so the motd command was not added"
+    return 0
+  fi
+  _had=
+  { [ -e "$1" ] || [ -L "$1" ]; } && _had=1
+  { rm -f "$1" && ln -s "$_self" "$1"; } || die "Could not link $1"
+  if [ -n "$_had" ]; then
+    log "Replaced $1 with a link to $_self"
+  else
+    log "Linked $1"
+  fi
 }
 
 tool_post_install() {
