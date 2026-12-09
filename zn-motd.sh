@@ -1,10 +1,10 @@
 #!/bin/sh
-# zn-motd v4.1.0 - https://github.com/zharfanug/zn-motd
+# zn-motd v4.1.1 - https://github.com/zharfanug/zn-motd
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 TOOL_NAME=zn-motd
 TOOL_REPO=zharfanug/zn-motd
-TOOL_VERSION=4.1.0
+TOOL_VERSION=4.1.1
 
 # Logging and colors.
 
@@ -821,7 +821,7 @@ print_resources() {
 
 # Hidden unless listed in include_services: system plumbing that is
 # always there and rarely interesting at login.
-BUILTIN_EXCLUDES='accounts-daemon|aide-|alsa-|anacron|apport|apt-|arp-|audit-|auth-rpcgss-|auto-cpu|avahi-daemon|blk-availability|blueman-|bluetooth|bolt|cgroupfs-mount|chrony|cloud-|connman|console-|containerd|cpupower|cron|cryptdisks|cups|dailyaidecheck|dbus|debug-shell|dm-event|dmesg|dnf-|dpkg|dracut-|e2scrub|emergency|esm-cache|finalrd|friendly-recovery|fstrim|fwupd|getty|getty-|gpu-manager|grub-|grub2-|haveged|hwclock|ifup|initrd-|ipset|irqbalance|iscsi|kbd|kdump|keyboard-setup|kmod|kvm_|landscape-|ldconfig|logrotate|lvm-devices|lvm2|lxd-agent|man-db|mdcheck|mdmonitor|microcode|mkinitcpio-|ModemManager|modprobe|motd-news|multipath-|multipathd|netplan-ovs-cleanup|networkd-dispatcher|networking|NetworkManager|nfs-common|nfs-idmapd|nfs-utils|nis-|nm-|nslcd|nvidia-|open-iscsi|packagekit|pam_namespace|phpsessionclean|plymouth|polkit|pollinate|power-profiles-|procps|quotaon|raid-|rc-local|rc.service|rcS.service|rdisc|rescue|rescue.service|rpc-gssd|rpc-statd|rpc-svcgssd|rpmdb-|rsync|rtkit-|screen-cleanup|sddm|secureboot-db|selinux-|serial-getty|setvtrgb|smartmontools|snap|snmpd|ssh|sssd|sudo|swap-grow|switcheroo-control|sysstat-|system-update-cleanup|system76-|systemd-|thermald|tlp|tuned|ua-reboot-cmds|ua-timer|ubuntu-advantage|udev|udisks2|unattended-upgrades|update-hosts|update-notifier-download|update-notifier-motd|upower|usbmuxd|user-|user@|uuidd|vapp-seed|vgauth|wazuh-indexer-|wpa_supplicant|wsl-|wtmpdb-|x11-common|xfs_scrub_all'
+BUILTIN_EXCLUDES='abrt|accounts-daemon|aide-|akmods|alsa-|anacron|apport|apt-|arp-|atd|audit-|auth-rpcgss-|authselect|auto-cpu|avahi-daemon|blk-availability|blueman-|bluetooth|bolt|cgroupfs-mount|chrony|cloud-|connman|console-|containerd|cpupower|cron|cryptdisks|cups|dailyaidecheck|dbus|debug-shell|dkms|dm-event|dmesg|dnf-|dpkg|dracut-|e2scrub|emergency|esm-cache|finalrd|fips|flatpak|foomaticrip|friendly-recovery|fstrim|fwupd|getty|getty-|gpu-manager|grub-|grub2-|gssproxy|haveged|hwclock|ifup|initrd-|intel_lpmd|ipset|irqbalance|iscsi|kbd|kdump|keyboard-setup|kmod|kmsconvt|kvm_|landscape-|ldconfig|livesys|lm_sensors|logrotate|lvm-devices|lvm2|lxd-agent|man-db|mcelog|mdcheck|mdmonitor|microcode|mkinitcpio-|ModemManager|modprobe|motd-news|multipath-|multipathd|netplan-ovs-cleanup|networkd-dispatcher|networking|NetworkManager|nfs-common|nfs-idmapd|nfs-utils|nfsdcld|nis-|nm-|nslcd|nvidia-|open-iscsi|packagekit|pam_namespace|pcscd|phpsessionclean|plasma-setup|plasmalogin|plocate|plymouth|polkit|pollinate|power-profiles-|procps|quotaon|raid-|rc-local|rc.service|rcS.service|rdisc|rescue|rescue.service|rpc-gssd|rpc-statd|rpc-svcgssd|rpcbind|rpmdb-|rsync|rtkit-|screen-cleanup|sddm|secureboot-db|selinux-|serial-getty|setvtrgb|smartd|smartmontools|snap|snmpd|ssh|sssd|stratisd|sudo|swap-grow|switcheroo-control|sysstat-|system-update-cleanup|system76-|systemd-|thermald|tlp|tuned|ua-reboot-cmds|ua-timer|ubuntu-advantage|udev|udisks2|unattended-upgrades|unbound-anchor|update-hosts|update-notifier-download|update-notifier-motd|upower|uresourced|usbmuxd|user-|user@|uuidd|vapp-seed|vboxservice|vgauth|wazuh-indexer-|wpa_supplicant|wsl-|wtmpdb-|x11-common|xfs_scrub_all'
 
 # trigger|remove: when a service matching "trigger" exists, hide services
 # matching "remove" (aliases or alternatives of the same thing).

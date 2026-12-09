@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.1.1 - 2026-12-09
+
+### Changed
+- More system services hidden by default: abrt, akmods, atd, authselect, dkms, fips, flatpak, foomaticrip, gssproxy, intel_lpmd, kmsconvt, livesys, lm_sensors, mcelog, nfsdcld, pcscd, plasma-setup, plasmalogin, plocate, rpcbind, smartd, stratisd, unbound-anchor, uresourced, vboxservice. Show any of them with `include_services`.
+
 ## v4.1.0 - 2026-12-09
 
 ### Added
